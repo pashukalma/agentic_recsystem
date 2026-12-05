@@ -4,7 +4,7 @@ import torch
 from transformers import pipeline
 from google import genai
 
-class LLMClient:
+class LLMClientAPI:
     def __init__(self,
                  backend='gemini',
                  model='gemini-2.5-flash-lite',
