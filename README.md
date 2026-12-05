@@ -1,14 +1,8 @@
 #### **RAG Based Recommender** 
+Build a RAG recommender system with embedding and FAISS index and add an LLM reasoning layer on top of that.
+Components include **Vector store** with embeddings (movie embeddings), **Hybrid retrieval** (content + collaborative, and merged via ranking), **RAG recommendation chain**, Query rewriting, and Cold start item addition 
 
-RAG recommender system with embedding and FAISS index and add an LLM reasoning layer on top of that.
-
-Components
-- Vector store with embeddings (movie embeddings)
-- Hybrid retrieval (content + collaborative, and merged via ranking)
-- RAG recommendation chain
-- Query rewriting
-- Cold start item addition
-
+Agentic Recommender, a **ReAct agent **that orchestrates the retrieval tools, and adds memory to conversational capabilities. **Evaluation and Guardrails** with Grounding validation, Single query evaluation with precision, recall and latency, and Multi-turn conversation, and LLM-as-judge for explanation quality
 
 #### **Project Architecture**
 All components advanced RAG-based movie recommendation system are implemented.
