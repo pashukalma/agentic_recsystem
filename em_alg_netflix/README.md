@@ -4,7 +4,7 @@ This notebook demonstrates a probabilistic approach to collaborative filtering u
 
 ---
 
-#### 📖 Problem Formulation
+### Problem Formulation
 
 Standard collaborative filtering algorithms often struggle with highly sparse data matrices. We model user behavior as a mixture of $K$ distinct latent profiles. Because actual user vectors are incomplete, we extend standard GMMs by:
 1. **Marginalization**: Evaluating likelihoods only over observed ratings $C_u$, effectively integrating out unobserved ratings $H_u$.
@@ -13,7 +13,7 @@ Standard collaborative filtering algorithms often struggle with highly sparse da
 
 
 
-#### 🛠️ Implementation Highlights
+### 🛠️ Implementation Highlights
 
 * **`gm_init`**: Randomly initializes spherical cluster centers and covariance structures.
 * **`estep2`**: Employs `scipy.special.logsumexp` to compute stable, marginalized posterior probabilities $p(j|u)$ over observed dimensions.
@@ -22,13 +22,13 @@ Standard collaborative filtering algorithms often struggle with highly sparse da
 
 
 
-#### 📊 Experimental Evaluation (K = 12, Seed = 1)
+### Experimental Evaluation (K = 12, Seed = 1)
 
 We benchmarked the GMM EM algorithm against a hard-assignment **K-means clustering baseline**:
 
 * **K-means Baseline RMSE**: `0.89030` 
 * **GMM EM Reconstruction RMSE**: **`0.48049`** (🏆 **~46% Error Reduction**)
 
-#### Why GMM EM Outperforms K-Means
+### Why GMM EM Outperforms K-Means
 * **Soft Probabilistic Membership**: Instead of forcing users into a single rigid cluster, GMM handles mixed preferences smoothly via fractional assignments.
 * **Adaptive Cluster Scales**: GMM models cluster-specific variances, allowing it to naturally adapt to varied rating distributions and noises.
